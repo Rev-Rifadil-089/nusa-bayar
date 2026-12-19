@@ -167,8 +167,8 @@ Semua nama, nomor, dan nominal bersifat fiktif untuk keperluan tugas.
 
 ## Screenshot
 
-Tambahkan tangkapan layar Anda ke `screenshots/mobile.png` dan `screenshots/desktop.png`,
-lalu akan tampil di sini:
+Tangkapan layar aktual dari aplikasi yang sudah di-deploy (dirender langsung dari
+halaman GitHub Pages):
 
 | Mobile | Desktop |
 |---|---|
