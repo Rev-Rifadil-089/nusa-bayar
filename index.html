@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="NUSA Bayar — Nusantara Smart Payment. Simulasi pembayaran tagihan, SPP, dan pulsa berbasis client-side.">
+  <title>NUSA Bayar — Nusantara Smart Payment</title>
+
+  <!-- Font Awesome (ikon) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- ========== APP SHELL ========== -->
+  <div class="app-shell">
+
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="Logo NUSA Bayar">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#g)"/>
+            <path d="M14 34V14h4l12 13V14h4v20h-4L18 21v13z" fill="#fff"/>
+            <defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48">
+              <stop stop-color="#10b981"/><stop offset="1" stop-color="#0f766e"/>
+            </linearGradient></defs>
+          </svg>
+        </span>
+        <div class="brand__text"><strong>NUSA Bayar</strong><small>Nusantara Smart Payment</small></div>
+      </div>
+      <nav class="sidebar__nav">
+        <button class="nav-item" data-nav="dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-nav="tagihan"><i class="fa-solid fa-file-invoice-dollar"></i><span>Bayar Tagihan</span></button>
+        <button class="nav-item" data-nav="spp"><i class="fa-solid fa-graduation-cap"></i><span>Biaya Kuliah</span></button>
+        <button class="nav-item" data-nav="pulsa"><i class="fa-solid fa-mobile-screen"></i><span>Pulsa &amp; Data</span></button>
+        <button class="nav-item" data-nav="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></button>
+      </nav>
+      <div class="sidebar__foot">
+        <small>UAS Pemrograman Web II</small>
+        <small>Muhammad Revanza Rifadil</small>
+        <small>231011401952 · 07TPLE018</small>
+      </div>
+    </aside>
+
+    <!-- Konten utama -->
+    <div class="main">
+      <!-- Topbar (mobile + desktop) -->
+      <header class="topbar">
+        <div class="topbar__brand">
+          <span class="brand__logo brand__logo--sm" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="28" height="28" role="img" aria-label="Logo NUSA Bayar">
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#g2)"/>
+              <path d="M14 34V14h4l12 13V14h4v20h-4L18 21v13z" fill="#fff"/>
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="48" y2="48">
+                <stop stop-color="#10b981"/><stop offset="1" stop-color="#0f766e"/>
+              </linearGradient></defs>
+            </svg>
+          </span>
+          <div class="topbar__title"><strong>NUSA Bayar</strong><small>Satu Tempat, Semua Pembayaran.</small></div>
+        </div>
+        <div class="topbar__actions">
+          <div class="topbar__saldo" title="Saldo dompet simulasi">
+            <i class="fa-solid fa-wallet"></i><span id="topbar-saldo">Rp0</span>
+          </div>
+          <button class="icon-btn" id="btn-tema" aria-label="Ganti tema"><i class="fa-solid fa-moon"></i></button>
+          <button class="icon-btn" id="btn-profil" aria-label="Profil pengguna"><i class="fa-solid fa-user"></i></button>
+        </div>
+      </header>
+
+      <!-- Area scroll konten -->
+      <main class="main-scroll" id="main-scroll">
+        <section class="view" id="view" aria-live="polite"><!-- dirender oleh JS --></section>
+        <footer class="app-footer">
+          <p>NUSA Bayar — aplikasi <strong>simulasi</strong> untuk UAS Pemrograman Web II. Semua pembayaran, saldo, QR, dan nomor VA bersifat tiruan dan tidak memproses uang sungguhan.</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Bottom navigation (mobile) -->
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      <button class="bn-item" data-nav="dashboard"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
+      <button class="bn-item" data-nav="tagihan"><i class="fa-solid fa-file-invoice-dollar"></i><span>Tagihan</span></button>
+      <button class="bn-item" data-nav="spp"><i class="fa-solid fa-graduation-cap"></i><span>SPP</span></button>
+      <button class="bn-item" data-nav="pulsa"><i class="fa-solid fa-mobile-screen"></i><span>Pulsa</span></button>
+      <button class="bn-item" data-nav="riwayat"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></button>
+    </nav>
+  </div>
+
+  <!-- ========== HOST OVERLAY ========== -->
+  <div id="toast-host" class="toast-host" aria-live="assertive"></div>
+  <div id="modal-host"></div>
+  <div id="pay-host"></div>
+  <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
+    <div class="loading-box"><span class="spinner"></span><span id="loading-text">Memproses…</span></div>
+  </div>
+
+  <!-- ========== LIBRARY CDN ========== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- ========== SCRIPT APLIKASI (urutan penting) ========== -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/payment.js"></script>
+  <script src="assets/js/spp.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
